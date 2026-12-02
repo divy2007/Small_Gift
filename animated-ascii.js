@@ -906,7 +906,7 @@
   // Finishing touches over the whole frame: vignette, film grain, fade from black.
   function drawLens(t, dark) {
     const S = stage, cx = S.x + S.w / 2, cy = S.y + S.h / 2;
-    const vig = ctx.createRadialGradient(cx, cy, S.h * 0.45, cx, cy, S.w * 0.66);
+    const vig = ctx.createRadialGradient(cx, cy, S.h * 0.45, cx, cy, Math.max(S.w, S.h) * 0.66);
     vig.addColorStop(0, "rgba(0,0,0,0)");
     vig.addColorStop(1, dark ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.25)");
     ctx.fillStyle = vig;

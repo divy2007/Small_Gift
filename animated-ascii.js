@@ -3,11 +3,11 @@
  * -------------------------------------------
  * Turns any photograph into animated ASCII characters on an HTML5 <canvas>:
  * a cinematic camera pull-back reveal, breathing, strand-by-strand swaying hair,
- * blinking eyes that follow your cursor, drifting ASCII backdrop with a beam
+ * calibrated eyes, drifting ASCII backdrop with a beam
  * of light, film grain, cursor spotlight, and click ripples.
  *
  * Plain JavaScript, no frameworks, no build step, 100% local in-browser processing.
- * Personalized and extended by Kunal Sengar.
+ * Personalized for a special birthday gift.
  * Based on Animated ASCII Portrait (MIT licensed).
  */
 (() => {
@@ -45,13 +45,13 @@
 
   // Live engine parameters exposed via the Animation Controls panel.
   const DEFAULT_CONTROLS = {
-    breathingIntensity: 1.0,
-    hairMovement: 1.0,
+    breathingIntensity: 0,
+    hairMovement: 0.35,
     windIntensity: 1.0,
-    density: 1.0,
-    brightness: 1.0,
-    glowIntensity: 1.0,
-    eyeTracking: true,
+    density: 1.35,
+    brightness: 1.2,
+    glowIntensity: 1.5,
+    eyeTracking: false,
     bgAnimation: true,
   };
   const controls = Object.assign({}, DEFAULT_CONTROLS);
@@ -632,7 +632,7 @@
     updateStatusUI();
   }
 
-  // Collect the cells inside each eye so we can blink and move the pupils.
+  // Collect the cells inside each eye so the pupils can follow the gaze.
   function buildEyes() {
     eyes = (settings.eyes || []).map((e) => {
       const cx = e.x * cols, cy = e.y * rows, rx = (e.w * cols) / 2, ry = Math.max((e.h * rows) / 2, 1.5);
@@ -650,15 +650,6 @@
       for (const cell of list) cell.eye.lid = lid;
       return { cells: list, cx, cy, rx, ry };
     });
-  }
-
-  // 0 = open, 1 = closed. Blinks every few seconds, sometimes twice.
-  function blinkAmount(t) {
-    const period = 4.2;
-    const n = Math.floor(t / period);
-    const local = t - n * period - hash(n, 3) * 1.5;
-    const one = (x) => (x > 0 && x < 0.22 ? Math.sin((x / 0.22) * Math.PI) : 0);
-    return Math.max(one(local), hash(n, 9) > 0.7 ? one(local - 0.3) : 0);
   }
 
   // ---------- Draw one frame ----------
@@ -722,7 +713,7 @@
     const targetX = controls.eyeTracking ? wanderX + (clamp((mx - eyeMidX) / 300, -1, 1) - wanderX) * pres : 0;
     const targetY = controls.eyeTracking ? wanderY + (clamp((my - eyeMidY) / 300, -1, 1) - wanderY) * pres : 0;
     gaze.x += (targetX - gaze.x) * 0.08; gaze.y += (targetY - gaze.y) * 0.08;
-    const blink = blinkAmount(t);
+    const blink = 0;
     const wind = settings.wind || { x: 1, y: 0 };
     const chestX = offsetX + cols * cellW * 0.5;
 
@@ -1045,7 +1036,7 @@
         { kind: "upload", label: file.name || "Uploaded Photograph" }
       );
       setMode("workspace");
-      showToast("Photo loaded locally. Press <b>C</b> (or click <b>Calibrate</b>) to align eyes and chin for blinking and gaze tracking.", 8000);
+      showToast("Photo loaded locally. Press <b>C</b> (or click <b>Calibrate</b>) to align the eyes for gaze tracking.", 8000);
     };
     reader.readAsDataURL(file);
   }
@@ -1140,7 +1131,7 @@
       .replace(/"(\w+)":/g, "$1: ").replace(/,(?=\w)/g, ", ");
     if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
     showToast(
-      `Calibration complete! Blinking and eye-tracking are active. To save permanently, paste into <b>my-portrait.js</b> (or portrait.js):<pre>${code}</pre>` +
+      `Calibration complete! Eye tracking can be enabled in Controls. To save these coordinates, paste into <b>my-portrait.js</b> (or portrait.js):<pre>${code}</pre>` +
       `<i>Press D to inspect green geometry shapes. Click anywhere on the canvas to dismiss.</i>` +
       `<div class="toast-actions"><button type="button" class="toast-cancel-btn" data-cancel-calib>Dismiss</button></div>`
     );
@@ -1233,6 +1224,7 @@
   });
 
   document.getElementById("explore-btn")?.addEventListener("click", () => setMode("workspace"));
+  document.getElementById("portrait-btn")?.addEventListener("click", () => setMode("workspace"));
   document.getElementById("nav-workspace")?.addEventListener("click", () => setMode("workspace"));
   document.getElementById("brand-btn")?.addEventListener("click", () => setMode("welcome"));
 

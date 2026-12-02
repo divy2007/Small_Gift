@@ -4,7 +4,9 @@
 
 Created by **Kunal Sengar**
 
-KUNAL — ASCII is an interactive animated ASCII portrait experience built with HTML5, CSS3, Vanilla JavaScript, and the HTML5 Canvas API. It transforms ordinary photographs into expressive, living typographic portraits—complete with a decoding reveal, natural breathing, automatic blinking, cursor-following gaze, strand-by-strand hair movement, interactive ripples, and local PNG export—running entirely inside your browser with zero external dependencies.
+This personalized birthday edition transforms a dedicated portrait into expressive, living typographic art using HTML5, CSS3, Vanilla JavaScript, and the HTML5 Canvas API. It includes a decoding reveal, strand-by-strand hair movement, interactive ripples, and local PNG export, and runs entirely in your browser with zero external dependencies. The default eye position is fixed and blinking is disabled.
+
+The birthday photograph and its embedded portrait are intentionally included in this repository with permission. Anyone with access to the repository can view and download them.
 
 ---
 
@@ -21,7 +23,7 @@ No static screenshot or GIF files are currently tracked in the repository. Once 
 Digital ASCII art is typically static. **KUNAL — ASCII** treats character grids as a kinetic, reactive medium:
 
 1. **Pixel-to-Glyph Luminance Engine:** Downsamples a photograph onto a grid sized to your viewport, boosts local contrast so fine facial details stand out, flood-fills plain light or transparent backgrounds away, and feathers edges seamlessly into a drifting ASCII atmosphere.
-2. **Living Facial & Hair Motion:** Calibrated eye coordinates isolate pupils and eyelids for smooth blinking and pointer-guided gaze, while dark hair outside the face oval splits into independent strands and fine flyaway wisps (`-`, `/`, `|`, `\`, `~`) that respond to wind direction.
+2. **Portrait & Hair Motion:** Calibrated eye coordinates support optional pointer-guided gaze, while dark hair outside the face oval splits into independent strands and fine flyaway wisps (`-`, `/`, `|`, `\`, `~`) that respond to wind direction.
 3. **Interactive Lighting & Physics:** Moving the pointer casts a subtle radial spotlight and rolling character ripples; clicking or tapping sends expanding shockwave rings across the portrait.
 
 ---
@@ -33,7 +35,7 @@ All features listed below are verified directly in the codebase:
 - **Animated ASCII Portrait Generation:** Converts local photos into color-sampled ASCII characters (`"  .:-~=+*?!7%8@0"`) with local contrast enhancement, percentile tone stretching, and soft edge feathering.
 - **Photograph Processing & Background Removal:** Automatically removes transparent backgrounds and border-connected near-white backdrops via flood-fill, plus 4×4 subsampled flyaway hair detection.
 - **Decoding Reveal & Camera Pull-Back:** Launches with a camera pull-back from the eyes and a face-outward character scramble (`SCRAMBLE`) settling into the final portrait.
-- **Eye Tracking & Automatic Blinking:** Pupils shift dynamically toward your cursor (or wander subtly when idle) and eyelids close naturally with periodic single and double blinks.
+- **Eye Position:** The birthday portrait keeps its eyes at their configured positions by default, with automatic blinking disabled. Eye tracking remains available in the controls.
 - **Breathing Motion:** Lower body/shoulder regions gently rise, widen, and sway at ~12 breaths per minute.
 - **Strand-Based Hair & Wind Animation:** Splits hair into curved strands with randomized phase/speed, directional gusts (`settings.wind`), and animated flyaway strands.
 - **Mouse Spotlight & Ripples:** Smooth pointer presence drives a soft radial spotlight, subtle concentric ripples around the cursor, and expanding click/tap shockwaves.
@@ -99,7 +101,7 @@ http://localhost:8000
 
 Yes — opening `index.html` directly in your browser (`file://`) is supported. You can explore the built-in preview portrait, choose a photo via **Create Your Portrait** / **Upload Photo**, or drag and drop an image directly onto the page.
 
-> **Note on permanent local portraits:** Browsers restrict reading pixels from external local image paths over `file://`. If you want `index.html` to open straight to your own permanent portrait when double-clicked, use `node tools/embed-photo.js <your-photo.jpg>` to embed it into `my-portrait.js`.
+> **Note on permanent local portraits:** Browsers restrict reading pixels from external local image paths over `file://`. The included `my-portrait.js` embeds this birthday portrait so the page opens directly to it.
 
 ---
 
@@ -178,7 +180,7 @@ This creates `my-portrait.js`, preserving any existing `PORTRAIT_SETTINGS` from 
 ## Privacy
 
 - **100% Client-Side Processing:** Uploaded and dropped photographs are read locally via the browser `FileReader` API and rendered directly on an in-memory `<canvas>`. No photos leave your computer and no backend or analytics service exists.
-- **Git Protection:** `my-portrait.js` and image extensions (`*.jpg`, `*.jpeg`, `*.png`, `*.webp`, `*.gif`, `*.heic`, `*.bmp`, `*.avif`) are listed in `.gitignore`. Do **not** remove `my-portrait.js` from `.gitignore` or commit generated portrait files if you want your personal photograph to remain private.
+- **Photo Visibility:** This birthday repository intentionally tracks `birthday-photo.jpg` and `my-portrait.js`; anyone with access to the repository can view or download the photo. Other personal photos remain ignored by Git by default.
 
 ---
 
@@ -231,7 +233,7 @@ Contributions, refinements, and bug fixes are welcome:
 
 1. Fork the repository and create a feature branch (`git checkout -b feat/your-improvement`).
 2. Run locally with `python3 -m http.server 8000` and test desktop and mobile viewports.
-3. Verify `git status` before committing to ensure no personal photographs or `my-portrait.js` are staged.
+3. Verify `git status` before committing so you know exactly which files, including any personal photos, will be published.
 4. Open a Pull Request describing your changes clearly.
 
 ---

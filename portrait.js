@@ -10,13 +10,13 @@
 // Your photo itself is NOT stored here. `node tools/embed-photo.js my-photo.jpg`
 // writes it to my-portrait.js, which .gitignore keeps out of the repository.
 window.PORTRAIT_SETTINGS = {
-  // Eye centres and sizes, used for blinking and eyes that follow the cursor.
+  // Eye centres and sizes. The eyes remain still; automatic blinking is disabled.
   eyes: [
-    { x: 0.40, y: 0.36, w: 0.07, h: 0.04 },
-    { x: 0.56, y: 0.36, w: 0.07, h: 0.04 }
+    { x: 0.37, y: 0.42, w: 0.07, h: 0.030 },
+    { x: 0.55, y: 0.42, w: 0.07, h: 0.030 }
   ],
   // Rough face oval (centre and half-size). Dark areas outside it are treated as hair.
-  face: { x: 0.48, y: 0.45, w: 0.16, h: 0.28 },
+  face: { x: 0.51, y: 0.50, w: 0.20, h: 0.28 },
   // Which way the wind blows the hair: x 1 = to the right, -1 = to the left; y -0.2 = slightly up.
   wind: { x: 1, y: -0.2 },
   // Optional: dark clothing areas (polygons) so they breathe instead of blowing like hair.
